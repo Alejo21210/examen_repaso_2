@@ -16,14 +16,11 @@ export default function AdminFlightsPage() {
   const [error, setError] = useState("");
 
   const [editId, setEditId] = useState<number | null>(null);
-  const [gate, setGate] = useState<number>(0);
-  
   const [gate_id, setGateId] = useState<number>(0);
   const [flight_number, setFlightNumber] = useState("");
   const [destination, setDestination] = useState("");
   const [status, setStatus] = useState("");
   const [departure_time, setDepartureTime] = useState("");
-  
 
   const load = async () => {
     try {
@@ -31,7 +28,7 @@ export default function AdminFlightsPage() {
       const data = await listFlightsAdminApi();
       setItems(data.results); // DRF paginado
     } catch {
-      setError("No se pudo cargar flights. ¿Login? ¿Token admin?");
+      setError("No se pudo cargar vehículos. ¿Login? ¿Token admin?");
     }
   };
 
@@ -39,7 +36,7 @@ export default function AdminFlightsPage() {
     try {
       const data = await listGatesApi();
       setGates(data.results); // DRF paginado
-      if (!gate && data.results.length > 0) setGate(data.results[0].id);
+      if (!gate_id && data.results.length > 0) setGateId(data.results[0].id);
     } catch {
       // si falla, no bloquea la pantalla
     }
@@ -50,11 +47,10 @@ export default function AdminFlightsPage() {
   const save = async () => {
     try {
       setError("");
-      if (!gates) return setError("Seleccione una gates");
-      if (!flight_number.trim() || !destination.trim()) return setError("Flight Number y Destination son requeridos");
+      if (!gate_id) return setError("Seleccione una gate_id");
+      if (!flight_number.trim() || !destination.trim()) return setError("Gates y destination son requeridos");
 
       const payload = {
-        gate: Number(gate),
         gate_id: Number(gate_id),
         flight_number: flight_number.trim(),
         destination: destination.trim(),
@@ -66,8 +62,6 @@ export default function AdminFlightsPage() {
       else await createFlightsApi(payload as any);
 
       setEditId(null);
-      setGate(0)
-      setGateId(0)
       setFlightNumber("");
       setDestination("");
       setStatus("");
@@ -108,12 +102,12 @@ export default function AdminFlightsPage() {
           <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
 
             <FormControl sx={{ width: 260 }}>
-              <InputLabel id="gates-label">Gates</InputLabel>
+              <InputLabel id="gate_id-label">Gates</InputLabel>
               <Select
-                labelId="gates-label"
+                labelId="gate_id-label"
                 label="Gates"
-                value={gates}
-                onChange={(e) => setGate(Number(e.target.value))}
+                value={gate_id}
+                onChange={(e) => setGateId(Number(e.target.value))}
               >
                 {gates.map((m) => (
                   <MenuItem key={m.id} value={m.id}>
@@ -126,7 +120,7 @@ export default function AdminFlightsPage() {
             <TextField label="Flight Number" value={flight_number} onChange={(e) => setFlightNumber(e.target.value)} fullWidth />
             <TextField label="Destination" value={destination} onChange={(e) => setDestination(e.target.value)} fullWidth />
             <TextField label="Status" value={status} onChange={(e) => setStatus(e.target.value)} fullWidth />
-            <TextField label="Departure Time" value={departure_time} onChange={(e) => setDepartureTime(e.target.value)} fullWidth />        
+            <TextField label="Departure Time" value={departure_time} onChange={(e) => setDepartureTime(e.target.value)} fullWidth />            
           </Stack>
 
           <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
@@ -152,11 +146,11 @@ export default function AdminFlightsPage() {
             {items.map((v) => (
               <TableRow key={v.id}>
                 <TableCell>{v.id}</TableCell>
-                <TableCell>{v.gate_id ?? v.gates}</TableCell>
+                <TableCell>{v.gate_code}</TableCell>
                 <TableCell>{v.flight_number}</TableCell>
                 <TableCell>{v.destination}</TableCell>
                 <TableCell>{v.status}</TableCell>
-                <TableCell>{v.departure_time}</TableCell>
+                <TableCell>{v.departure_time || "-"}</TableCell>
                 <TableCell align="right">
                   <IconButton onClick={() => startEdit(v)}><EditIcon /></IconButton>
                   <IconButton onClick={() => remove(v.id)}><DeleteIcon /></IconButton>

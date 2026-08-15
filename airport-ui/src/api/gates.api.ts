@@ -11,7 +11,7 @@ export type Gates = {
     id: number; 
     code: string;
     terminal: string;
-    is_available: boolean;
+    is_available: boolean; 
 };
 
 export async function listGatesApi() {

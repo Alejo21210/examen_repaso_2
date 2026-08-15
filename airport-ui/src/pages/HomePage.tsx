@@ -13,7 +13,7 @@ export default function HomePage() {
             mb: 1
           }}>
           <DirectionsCarIcon />
-          <Typography variant="h5">Examen Frontend — Arolineas UI</Typography>
+          <Typography variant="h5">Examen Frontend — Flights UI</Typography>
         </Stack>
 
         <Typography variant="body1" sx={{ mb: 2 }}>

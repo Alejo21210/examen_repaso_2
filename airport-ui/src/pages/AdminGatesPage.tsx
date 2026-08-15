@@ -9,12 +9,12 @@ import DeleteIcon from "@mui/icons-material/Delete";
 
 import { type Gates, listGatesApi, createGatesApi, updateGatesApi, deleteGatesApi } from "../api/gates.api";
 
-
 export default function AdminGatesPage() {
   const [items, setItems] = useState<Gates[]>([]);
   const [code, setCode] = useState("");
-  const [is_available, setIsAvailable] = useState(true);
   const [terminal, setTerminal] = useState("");
+  const [is_available, setIsAvailable] = useState(true);
+
   const [editId, setEditId] = useState<number | null>(null);
   const [error, setError] = useState("");
 
@@ -33,16 +33,18 @@ export default function AdminGatesPage() {
   const save = async () => {
     try {
       setError("");
-      if (!code.trim()) return setError("Codigo requerido");
+      if (!code.trim()) return setError("Nombre requerido");
 
       if (editId) await updateGatesApi(editId, code.trim(), terminal.trim(), is_available);
       else await createGatesApi(code.trim(), terminal.trim(), is_available);
 
       setCode("");
       setEditId(null);
+      setTerminal("");
+      setIsAvailable(true);
       await load();
     } catch {
-      setError("No se pudo guardar los gates. ¿Token admin?");
+      setError("No se pudo guardar gates. ¿Token admin?");
     }
   };
 
@@ -50,7 +52,7 @@ export default function AdminGatesPage() {
     setEditId(m.id);
     setCode(m.code);
     setTerminal(m.terminal);
-    setIsAvailable(m.is_available)
+    setIsAvailable(m.is_available);
   };
 
   const remove = async (id: number) => {
@@ -59,7 +61,7 @@ export default function AdminGatesPage() {
       await deleteGatesApi(id);
       await load();
     } catch {
-      setError("No se pudo eliminar gates. ¿Flights asociados? ¿Token admin?");
+      setError("No se pudo eliminar gates. ¿Vehículos asociados? ¿Token admin?");
     }
   };
 
@@ -78,12 +80,11 @@ export default function AdminGatesPage() {
           <Checkbox checked={is_available} onChange={(e) => setIsAvailable(e.target.checked)} />
         }
         label="Disponible"
-      />    
+      />   
           <Button variant="contained" onClick={save}>{editId ? "Actualizar" : "Crear"}</Button>
-          <Button variant="outlined" onClick={() => { setCode(""); setEditId(null); setTerminal(""); }}>Limpiar</Button>
+          <Button variant="outlined" onClick={() => { setCode(""); setEditId(null); setTerminal(""); setIsAvailable(true) }}>Limpiar</Button>
           <Button variant="outlined" onClick={load}>Refrescar</Button>
         </Stack>
-    
 
         <Table size="small">
           <TableHead>
@@ -91,7 +92,7 @@ export default function AdminGatesPage() {
               <TableCell>ID</TableCell>
               <TableCell>Codigo</TableCell>
               <TableCell>Terminal</TableCell>
-              <TableCell>Available</TableCell>
+              <TableCell>Disponible</TableCell>
               <TableCell align="right">Acciones</TableCell>
             </TableRow>
           </TableHead>
@@ -101,7 +102,7 @@ export default function AdminGatesPage() {
                 <TableCell>{m.id}</TableCell>
                 <TableCell>{m.code}</TableCell>
                 <TableCell>{m.terminal}</TableCell>
-                <TableCell>{m.is_available?'si':'no'}</TableCell>
+                <TableCell>{m.is_available ? "Sí" : "No"}</TableCell>
                 <TableCell align="right">
                   <IconButton onClick={() => startEdit(m)}><EditIcon /></IconButton>
                   <IconButton onClick={() => remove(m.id)}><DeleteIcon /></IconButton>

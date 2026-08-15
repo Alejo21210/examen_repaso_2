@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Container, Paper, Typography, Button, Stack, Table, TableHead, TableRow, TableCell, TableBody } from "@mui/material";
 import { type Flights, listFlightsPublicApi } from "../api/flights.api";
 
-export default function PublicVehiclesPage() {
+export default function PublicFlightsPage() {
   const [items, setItems] = useState<Flights[]>([]);
   const [error, setError] = useState("");
 
@@ -28,7 +28,7 @@ export default function PublicVehiclesPage() {
             alignItems: "center",
             mb: 2
           }}>
-          <Typography variant="h5">Lista de Flights (Público)</Typography>
+          <Typography variant="h5">Lista de Vehículos (Público)</Typography>
           <Button variant="outlined" onClick={load}>Refrescar</Button>
         </Stack>
 
@@ -38,19 +38,19 @@ export default function PublicVehiclesPage() {
           <TableHead>
             <TableRow>
               <TableCell>ID</TableCell>
-              <TableCell>Gate_id</TableCell>
-              <TableCell>Flight_Number</TableCell>
+              <TableCell>Gate</TableCell>
+              <TableCell>Flight Number</TableCell>
               <TableCell>Destination</TableCell>
               <TableCell>Status</TableCell>
-              <TableCell>Departure_time</TableCell>
-              <TableCell>created_at</TableCell>
+              <TableCell>Departure Time</TableCell>
+              <TableCell>Created_At</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {items.map((v) => (
               <TableRow key={v.id}>
                 <TableCell>{v.id}</TableCell>
-                <TableCell>{v.gate_id ?? v.gate_id}</TableCell>
+                <TableCell>{v.gate_code}</TableCell>
                 <TableCell>{v.flight_number}</TableCell>
                 <TableCell>{v.destination}</TableCell>
                 <TableCell>{v.status}</TableCell>

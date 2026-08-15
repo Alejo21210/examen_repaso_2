@@ -17,7 +17,7 @@ class Status(models.TextChoices):
         CAMNCELLED = "cancelled", "Cancelled"
 
 class Flights(models.Model):
-    gate_id = models.ForeignKey(Gates, on_delete=models.PROTECT, related_name="vehiculos")
+    gate_id = models.ForeignKey(Gates, on_delete=models.PROTECT, related_name="flights")
     flight_number = models.CharField(max_length=20)
     destination = models.CharField(max_length=100)
     status = models.CharField(

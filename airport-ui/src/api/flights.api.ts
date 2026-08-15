@@ -8,14 +8,14 @@ export type Paginated<T> = {
 };
 
 export type Flights = {
-  gates(gates: any): unknown;
   id: number;
   gate_id: number;
+  gate_code: string;
   flight_number: string;
   destination: string;
   status: string;
-  departure_time:string
-  created_at:string
+  departure_time: string;
+  created_at: string;
 };
 
 export async function listFlightsPublicApi() {
