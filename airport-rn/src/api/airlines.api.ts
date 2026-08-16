@@ -2,11 +2,11 @@ import { http } from "./http";
 import type { Airlines } from "../types/airlines";
 import type { Paginated } from "../types/drf";
 
-export type AirlinesCreatePayload = {  
+export type AirlinesCreatePayload = {
   name: string;
-  code?: string;
-  country?: string;
-  is_active?: boolean;
+  code: string;
+  country: string;
+  is_active: boolean;
 };
 
 export async function listAirlinesApi(): Promise<Paginated<Airlines> | Airlines[]> {
@@ -19,6 +19,6 @@ export async function createAirlinesApi(payload: AirlinesCreatePayload): Promise
   return data;
 }
 
-export async function deleteAirlinesApi(id: string): Promise<void> {
+export async function deleteAirlinesApi(id: number): Promise<void> {
   await http.delete(`/api/airlines/${id}/`);
 }

@@ -33,7 +33,7 @@ def flight_events_list_create(request):
     serializer.is_valid(raise_exception=True)
 
     data = serializer.validated_data
-    data.setdefault("date", datetime.now())  # NO se envía desde el cliente, se toma la fecha actual
+    data.setdefault("created_at", datetime.now())  # NO se envía desde el cliente, se toma la fecha actual
 
     res = col.insert_one(data)
     doc = col.find_one({"_id": res.inserted_id})

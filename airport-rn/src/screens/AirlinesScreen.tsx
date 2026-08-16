@@ -15,6 +15,7 @@ export default function AirlinesScreen() {
   const [code, setCode] = useState("");
   const [country, setCountry] = useState("");
   const [is_active, setIsActive] = useState(true);
+
   const [errorMessage, setErrorMessage] = useState("");
 
   const load = async (): Promise<void> => {
@@ -23,7 +24,7 @@ export default function AirlinesScreen() {
       const data = await listAirlinesApi();
       setItems(toArray(data));
     } catch {
-      setErrorMessage("No se pudo cargar airlines. ¿Login? ¿Token?");
+      setErrorMessage("No se pudo cargar Airlines. ¿Login? ¿Token?");
     }
   };
 
@@ -41,9 +42,9 @@ export default function AirlinesScreen() {
 
       const created = await createAirlinesApi({
         name: cleanName,
-        code: normalizeText(code) || undefined,
+        code: code.trim(),
         country: cleanCountry,
-        is_active: is_active,
+        is_active: is_active
       });
 
       setItems((prev) => [created, ...prev]);
@@ -56,13 +57,13 @@ export default function AirlinesScreen() {
     }
   };
 
-  const removeItem = async (id: string): Promise<void> => {
+  const removeItem = async (id: number): Promise<void> => {
     try {
       setErrorMessage("");
       await deleteAirlinesApi(id);
       setItems((prev) => prev.filter((it) => it.id !== id));
     } catch {
-      setErrorMessage("No se pudo eliminar airlines.");
+      setErrorMessage("No se pudo eliminar service type.");
     }
   };
 
@@ -81,25 +82,25 @@ export default function AirlinesScreen() {
             <TextInput
               value={name}
               onChangeText={setName}
-              placeholder="Nombre de la aerolínea"
+              placeholder="Name"
               placeholderTextColor="#8b949e"
               style={styles.input}
             />
 
-            <Text style={styles.label}>Código (opcional)</Text>
+            <Text style={styles.label}>Code</Text>
             <TextInput
               value={code}
               onChangeText={setCode}
-              placeholder="Código de la aerolínea"
+              placeholder="Code"
               placeholderTextColor="#8b949e"
               style={styles.input}
             />
 
-            <Text style={styles.label}>Country (opcional)</Text>
+            <Text style={styles.label}>Country</Text>
             <TextInput
               value={country}
               onChangeText={setCountry}
-              placeholder="Pais"
+              placeholder="Country"
               placeholderTextColor="#8b949e"
               style={styles.input}
             />

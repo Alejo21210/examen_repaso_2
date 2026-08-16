@@ -19,7 +19,7 @@ export default function AdminFlightsPage() {
   const [gate_id, setGateId] = useState<number>(0);
   const [flight_number, setFlightNumber] = useState("");
   const [destination, setDestination] = useState("");
-  const [status, setStatus] = useState("");
+  const [status, setStatus] = useState("scheduled");
   const [departure_time, setDepartureTime] = useState("");
 
   const load = async () => {
@@ -28,7 +28,7 @@ export default function AdminFlightsPage() {
       const data = await listFlightsAdminApi();
       setItems(data.results); // DRF paginado
     } catch {
-      setError("No se pudo cargar vehículos. ¿Login? ¿Token admin?");
+      setError("No se pudo cargar flights. ¿Login? ¿Token admin?");
     }
   };
 
@@ -48,13 +48,13 @@ export default function AdminFlightsPage() {
     try {
       setError("");
       if (!gate_id) return setError("Seleccione una gate_id");
-      if (!flight_number.trim() || !destination.trim()) return setError("Gates y destination son requeridos");
+      if (!flight_number.trim() || !destination.trim()) return setError("flight number y destination son requeridos");
 
       const payload = {
         gate_id: Number(gate_id),
         flight_number: flight_number.trim(),
         destination: destination.trim(),
-        status: status.trim(),
+        status: status.trim() || "scheduled",
         departure_time: departure_time.trim()
       };
 
@@ -120,7 +120,7 @@ export default function AdminFlightsPage() {
             <TextField label="Flight Number" value={flight_number} onChange={(e) => setFlightNumber(e.target.value)} fullWidth />
             <TextField label="Destination" value={destination} onChange={(e) => setDestination(e.target.value)} fullWidth />
             <TextField label="Status" value={status} onChange={(e) => setStatus(e.target.value)} fullWidth />
-            <TextField label="Departure Time" value={departure_time} onChange={(e) => setDepartureTime(e.target.value)} fullWidth />            
+            <TextField label="Departure Time" value={departure_time} onChange={(e) => setDepartureTime(e.target.value)} fullWidth />        
           </Stack>
 
           <Stack direction={{ xs: "column", md: "row" }} spacing={2}>
@@ -134,7 +134,7 @@ export default function AdminFlightsPage() {
           <TableHead>
             <TableRow>
               <TableCell>ID</TableCell>
-              <TableCell>Gates</TableCell>
+              <TableCell>Gates Id</TableCell>
               <TableCell>Flight Number</TableCell>
               <TableCell>Destination</TableCell>
               <TableCell>Status</TableCell>
@@ -146,11 +146,11 @@ export default function AdminFlightsPage() {
             {items.map((v) => (
               <TableRow key={v.id}>
                 <TableCell>{v.id}</TableCell>
-                <TableCell>{v.gate_code}</TableCell>
+                <TableCell>{v.gate_id}</TableCell>
                 <TableCell>{v.flight_number}</TableCell>
                 <TableCell>{v.destination}</TableCell>
                 <TableCell>{v.status}</TableCell>
-                <TableCell>{v.departure_time || "-"}</TableCell>
+                <TableCell>{v.departure_time}</TableCell>
                 <TableCell align="right">
                   <IconButton onClick={() => startEdit(v)}><EditIcon /></IconButton>
                   <IconButton onClick={() => remove(v.id)}><DeleteIcon /></IconButton>

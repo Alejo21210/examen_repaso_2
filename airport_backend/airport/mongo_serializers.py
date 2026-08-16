@@ -3,7 +3,7 @@ from rest_framework import serializers
 class AirlinesSerializer(serializers.Serializer):
     name = serializers.CharField(max_length=120)
     code = serializers.CharField(required=False, allow_blank=True)
-    country = serializers.CharField(max_length=120)
+    country = serializers.CharField(max_length=120, required=False, allow_blank=True)
     is_active = serializers.BooleanField(default=True)
     created_at = serializers.DateTimeField(required=False)    
 
@@ -42,8 +42,8 @@ class FlightEventsSerializer(serializers.Serializer):
         default=Event.CREATED
     )
     source = serializers.ChoiceField(
-        choices=Event.CHOICES,
-        default=Event.CREATED
+        choices=Source.CHOICES,
+        default=Source.MOBILE
     )
-    note = serializers.CharField(max_length=120)
+    note = serializers.CharField(max_length=120, required=False, allow_blank=True)
     created_at = serializers.DateTimeField(required=False)

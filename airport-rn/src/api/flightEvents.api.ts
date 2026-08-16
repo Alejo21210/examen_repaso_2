@@ -6,7 +6,7 @@ export type FlightEventsCreatePayload = {
   flight_id: number;
   event_type: string;
   source: string;
-  note?: string;
+  note: string;
 };
 
 export async function listFlightEventsApi(): Promise<Paginated<FlightEvents> | FlightEvents[]> {
@@ -19,6 +19,6 @@ export async function createFlightEventsApi(payload: FlightEventsCreatePayload):
   return data;
 }
 
-export async function deleteFlightEventsApi(id: string): Promise<void> {
+export async function deleteFlightEventsApi(id: number): Promise<void> {
   await http.delete(`/api/flight-events/${id}/`);
 }

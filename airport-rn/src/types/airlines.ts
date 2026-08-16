@@ -1,5 +1,5 @@
 export type Airlines = {
-  id: string;
+  id: number;
   name: string;
   code: string;
   country: string;

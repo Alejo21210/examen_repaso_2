@@ -28,7 +28,7 @@ export default function PublicFlightsPage() {
             alignItems: "center",
             mb: 2
           }}>
-          <Typography variant="h5">Lista de Vehículos (Público)</Typography>
+          <Typography variant="h5">Lista de Flights (Público)</Typography>
           <Button variant="outlined" onClick={load}>Refrescar</Button>
         </Stack>
 
@@ -38,24 +38,22 @@ export default function PublicFlightsPage() {
           <TableHead>
             <TableRow>
               <TableCell>ID</TableCell>
-              <TableCell>Gate</TableCell>
-              <TableCell>Flight Number</TableCell>
+              <TableCell>Gate_Id</TableCell>
+              <TableCell>Flight_Number</TableCell>
               <TableCell>Destination</TableCell>
               <TableCell>Status</TableCell>
-              <TableCell>Departure Time</TableCell>
-              <TableCell>Created_At</TableCell>
+              <TableCell>Departure_time</TableCell>
             </TableRow>
           </TableHead>
           <TableBody>
             {items.map((v) => (
               <TableRow key={v.id}>
                 <TableCell>{v.id}</TableCell>
-                <TableCell>{v.gate_code}</TableCell>
+                <TableCell>{v.gate_id}</TableCell>
                 <TableCell>{v.flight_number}</TableCell>
                 <TableCell>{v.destination}</TableCell>
                 <TableCell>{v.status}</TableCell>
                 <TableCell>{v.departure_time}</TableCell>
-                <TableCell>{v.created_at || "-"}</TableCell>
               </TableRow>
             ))}
           </TableBody>

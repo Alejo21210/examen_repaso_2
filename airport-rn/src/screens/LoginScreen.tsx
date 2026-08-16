@@ -14,7 +14,7 @@ export default function LoginScreen() {
   const navigation = useNavigation<Nav>();
 
   const [username, setUsername] = useState("admin");
-  const [password, setPassword] = useState("admin");
+  const [password, setPassword] = useState("admin123");
   const [errorMessage, setErrorMessage] = useState("");
 
   const doLogin = async (): Promise<void> => {
@@ -52,7 +52,7 @@ export default function LoginScreen() {
       <TextInput
         value={password}
         onChangeText={setPassword}
-        placeholder="admin"
+        placeholder="admin123"
         placeholderTextColor="#8b949e"
         style={styles.input}
         secureTextEntry
